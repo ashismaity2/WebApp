@@ -1,0 +1,44 @@
+@page
+@model WebApp.Pages.Cart.IndexModel
+@{
+    ViewData["Title"] = "Shopping Cart";
+}
+<h1>Shopping Cart</h1>
+
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">@TempData["Error"]</div>
+}
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success">@TempData["Success"]</div>
+}
+
+@if (!Model.Items.Any())
+{
+    <p>Your cart is empty.</p>
+}
+else
+{
+    <form method="post" asp-page-handler="Buy">
+        <table class="table">
+            <thead><tr><th>Name</th><th>Price</th><th>Qty</th><th>Subtotal</th></tr></thead>
+            <tbody>
+            @foreach(var it in Model.Items)
+            {
+                <tr>
+                    <td>@it.Product.Name</td>
+                    <td>@it.Product.Price.ToString("C")</td>
+                    <td>@it.Quantity</td>
+                    <td>@(it.Product.Price * it.Quantity).ToString("C")</td>
+                </tr>
+            }
+            </tbody>
+        </table>
+
+        <p><strong>Total: </strong>@Model.Items.Sum(i => i.Product.Price * i.Quantity).ToString("C")</p>
+
+        <button type="submit" class="btn btn-primary">Buy</button>
+        <a class="btn btn-secondary" href="/Products">Back to Products</a>
+    </form>
+}

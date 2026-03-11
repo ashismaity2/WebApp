@@ -1,0 +1,35 @@
+@page
+@model WebApp.Pages.Products.SearchModel
+@{
+    ViewData["Title"] = "Search Products";
+}
+<h1>Search Products</h1>
+
+<form method="get" class="mb-3">
+    <input type="text" name="SearchTerm" value="@Model.SearchTerm" placeholder="Product name" class="form-control" />
+    <button type="submit" class="btn btn-primary mt-2">Search</button>
+</form>
+
+@if (!string.IsNullOrWhiteSpace(Model.SearchTerm))
+{
+    if (Model.Products.Any())
+    {
+        <table class="table">
+            <thead><tr><th>Name</th><th>Price</th></tr></thead>
+            <tbody>
+            @foreach (var p in Model.Products)
+            {
+                <tr><td>@p.Name</td><td>@p.Price.ToString("C")</td></tr>
+            }
+            </tbody>
+        </table>
+    }
+    else
+    {
+        <p>No products found for \"@Model.SearchTerm\".</p>
+    }
+}
+else
+{
+    <p>Enter a product name to search.</p>
+}
